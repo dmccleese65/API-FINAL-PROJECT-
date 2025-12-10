@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facts - Everything NBA</title>
+    <link rel="stylesheet" href="style.css"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700" rel="stylesheet">
+</head>
+<body>
+    <header class="navigation">
+        <ul class="navigation__links">
+            <a href="history.html"><li class="link">History</li></a>
+            <a href="facts.html"><li class="link">Facts</li></a>
+            <a href="search.html"><li class="link">Search</li></a>
+            <a href="index.html"><li class="link">Home</li></a>
+            <a href="contact.html"><li class="link">Contact Us</li></a>
+            <a href="content.html"><li class="link">Content</li></a>
+        </ul>
+    </header>
+    <main class="hero factsHero">
+        <div class="hero__overlay"></div>
+        <h1 class="hero__heading">NBA Facts</h1>
+        <p class="hero__paragraph">Interesting facts about the NBA's annual opening-night rosters.</p>      
+    </main> 
+    <div class="contentResults">
+            <div class="contentResults historyContent">
+                <h3>1.</h3>
+                <p>The average NBA player was 6-foot-6.39, 219.02 pounds, 26.28 years old and had 4.56 seasons of NBA experience. Last season, the averages were 6-foot-6.54, 219.33 pounds, 26.18 years old and 4.59 seasons of NBA experience.</p>
+                <p>
+                    National Basketball Association (NBA), professional basketball league formed in the United States in 1949 by
+                    the merger of two rival organizations, the National Basketball League (founded 1937) and the Basketball
+                    Association of America (founded 1946). In 1976 the NBA absorbed four teams from the American Basketball
+                    Association (ABA), which disbanded that year.
+                </p>
+                <h3>2.</h3>
+                <p>Taurean Prince most closely resembles the average NBA player based on height, weight, age and experience. Prince is 6-foot-6 1/2, weighs 218 pounds, turns 27 in March and has played four seasons (through 2019-20) since being drafted 12th overall in the 2016 Draft. In recent seasons, the NBA Roster Survey composite player was Glenn Robinson III (2019-20), Andre Roberson (2018-19), Tony Snell (2017-18) and Klay Thompson (2016-17).</p>
+                <h3>3.</h3>
+                <p>Miami’s Udonis Haslem was the league’s oldest player at 40. Miami also had the NBA’s second-oldest player (Andre Iguodala, who turns 37 on Jan. 28).</p>
+                <h3>4.</h3>
+                <p>Three players are the NBA’s most experienced: Portland’s Carmelo Anthony, the Los Angeles Lakers LeBron James and Haslem — all of whom are in their 17th season.</p>
+                <h3>5.</h3>
+                <p>Oklahoma City’s Aleksej Pokuševski was the youngest player. He was 18 when the season started and turned 19 on Dec. 26.</p>
+                <h3>6.</h3>
+                <p>Kentucky had the most players (29) on opening-night rosters for the ninth straight season. After Kentucky, the most represented colleges are as follows: Duke (24 players), North Carolina (11), Texas (11), Kansas (10), UCLA (10), Arizona (9), Michigan (9), Villanova (9), Washington (9).</p>
+                <h3>7.</h3>
+                <p>Nos. 3 and 8 were the most popular jersey numbers, worn by 21 players each. The next most popular was No. 1 (20 players) followed by No. 0 (18 players), Nos. 5 and 11 (17 players) and Nos. 4, 9, 10 and 22 (16 players).</p>
+
+                <h3>8.</h3>
+                <p>International players continued to make a strong impact on opening-night rosters, with 107 players from 41 different countries represented across the league.</p>
+
+                <h3>9.</h3>
+                <p>The average NBA team entered opening night with 17.1% of its roster made up of rookies, with some teams carrying as many as five first-year players.</p>
+
+                <h3>10.</h3>
+                <p>The tallest player on an opening-night roster was Tacko Fall at 7-foot-5, while the shortest was Chris Clemons at 5-foot-9 — a height difference of 20 inches.</p>
+
+            </div>
+        </div>
+
+    <footer class="footer">
+        <ul class="footer__links">
+            <a href="index.html"><li class="links__link">Home</li></a>
+            <a href="history.html"><li class="links__link">History</li></a>
+            <a href="facts.html"><li class="links__link">Facts</li></a>
+            <a href="search.html"><li class="links__link">Search</li></a>
+            <a href="contact.html"><li class="links__link">Contact Us</li></a>
+            <a href="content.html"><li class="links__link">Content</li></a>
+        </ul>
+    </footer>
+
+
+    <script>
+        const APIBaseURL = "https://api.balldontlie.io/v1"
+        const APIKey = "64641b9d-0a15-4078-8bea-819bcebe814d"
+        async function handleSearchSubmit(e){
+            e.preventDefault()
+            const searchHeadingElem = document.getElementsByClassName("searchResultsHeading")[0]
+            const searchResultsElm = document.getElementsByClassName("searchTables")[0]
+            searchResultsElm.innerHTML = ""
+            searchHeadingElem.innerText = "Loading..."
+
+            const searchInputValue = document.getElementById("searchInput").value
+            
+            if(searchInputValue.length == 0 || searchInputValue == ""){
+                return searchHeadingElem.innerText = "Please type your player name."
+            }
+
+            const playerAPIRes = await fetch(APIBaseURL+"/players?search="+searchInputValue, {
+                headers: {
+                    Authorization: APIKey
+                }
+            })
+            const playerAPIJson = await playerAPIRes.json()
+            
+            if(playerAPIJson?.data.length <= 0){
+                return searchHeadingElem.innerText = `0 Players found for the name "${searchInputValue}"`
+            }else{
+                searchHeadingElem.innerText = `${playerAPIJson.data.length} Results Found`
+                playerAPIJson?.data.map(singlePlayer => {
+                    const {
+                        first_name = "Not Available",
+                        last_name = "",
+                        jersey_number = "Not Available",
+                        position = "Not Available",
+                        height = "Not Available",
+                    } = singlePlayer
+                    const {
+                        full_name = "Not Available",
+                        division = "Not Available",
+                        abbreviation = "Not Available"
+                    } = singlePlayer.team
+
+                    searchResultsElm.innerHTML += `<table>
+                <tr>
+                    <th colspan="2">${first_name} ${last_name}</th>
+                </tr>
+                <tr>
+                    <th>Jersey Number</th>
+                    <td>${jersey_number}</td>                    
+                </tr>
+                <tr>
+                    <th>Position</th>
+                    <td>${position}</td>                    
+                </tr>
+                <tr>
+                    <th>Height</th>
+                    <td>${height}</td>                    
+                </tr>
+                <tr>
+                    <th>Team</th>
+                    <td>${full_name}</td>                    
+                </tr>
+                <tr>
+                    <th>Division</th>
+                    <td>${division}</td>                    
+                </tr>
+            </table>`
+                })
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,451 @@
+/* Resetting Margin, Padding, boxSizing and Font */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Quicksand", sans-serif;
+}
+
+/* Navigation Section */
+.navigation{
+    width: 100%;
+    height: 100px;
+    background-color: rgba(34, 36, 35,1);
+    display: flex;
+}
+.navigation__links{
+    margin: auto;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+a{
+    text-decoration: none;
+}
+.clickables__ContactUs a{
+    color: white;
+    text-decoration: nonex;
+}
+.link{
+    padding: 7px;
+    list-style: none;
+    font-weight: bold;
+    border-radius: 3px;
+    color: white;
+}
+
+.link:hover{
+    background-color: white;
+    color: rgb(34,36,35);
+    cursor: pointer;
+}
+
+
+/* Hero */
+.hero{
+    min-height: calc(100vh - 100px);
+    background-image: url("./images/lj1.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+.hero__overlay{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-color: rgba(0,0,0,0.6);
+    z-index: 1;
+}
+.hero__heading{
+    font-size: 5em;
+    font-weight: bolder;
+    color: white;
+    text-shadow: 1px 2px 4px black;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    text-align: center;
+    max-width: calc(100% - 24px);
+    z-index: 2;
+}
+.hero__paragraph{
+    color: white;
+    background-color: rgba(34, 36, 35,0.8);
+    padding: 15px 40px;
+    font-weight: bold;
+    max-width: calc(100% - 24px);
+    z-index: 2;
+}
+
+/* Pages */
+.pages{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 0;
+    min-height: 50vh;
+    gap: 14px;
+}
+.pages__heading{
+    color: black;
+    width: 100%;
+    text-align: center;
+    margin: auto auto 0 auto;
+}
+.pages__clickables{
+    padding: 14px;
+    min-width: 300px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    border: 1px solid white;
+}
+.clickables__overlay{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-color: rgba(0,0,0,0.7);
+}
+.pages__clickables:hover .clickables__overlay{
+    background-color: rgba(0,0,0,0);
+}
+.pages__clickables.history{
+    background-image: url("./images/history.jpg");
+    background-size: cover;
+}
+.pages__clickables.facts{
+    background-image: url("./images/nbaFacts.jpg");
+    background-size: cover;
+}
+.pages__clickables.search{
+    background-image: url("./images/search.jpg");
+    background-size: cover;
+}
+
+
+.clickables__text{
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    padding: 14px 7px;
+}
+
+
+.pages__clickables:hover {
+    cursor: pointer;
+    border-color: black;
+}
+.pages__clickables:hover .clickables__text{
+    background-color: rgba(255,255,255,0.9);
+}
+
+.pages__clickables:hover .clickables__para{
+    color: black;
+    text-shadow: none;
+}
+
+.pages__clickables:hover .clickables__heading, .clickables__para{
+    color: black;
+    text-shadow: none;
+}
+.clickables__heading, .clickables__para{
+    color: white;
+    text-shadow: 1px 1px 4px black;
+}
+.clickables__seperator{
+    height: 4px;
+    width: 50%;
+    display: block;
+    background-color: red;
+    margin: 7px 0;
+}
+
+
+/* Why Choose Us */
+.whyUs{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: center;
+    align-items:center;
+    background-color: rgba(34, 36, 35,1);
+    padding: 50px 0;
+    color: white;
+}
+.whyUs__heading{
+    color:rgb(255,255,255, 0.8);
+    font-size: 2em;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+.whyUs__clickables{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    max-width: 800px;
+    padding: 50px 0 0 0;
+}
+.whyUs__clickables h3{
+    margin: 14px auto;
+}
+.whyUs__clickables .clickables__seperator{
+    width: 2px;
+    height: 100px;
+    background-color: white;
+}
+.whyUs__clickables button{
+    padding: 7px 14px;
+    margin: 20px auto;
+    background-color: white;
+    border: 1px solid transparent;
+}
+
+.whyUs__clickables button:hover{
+    color: white;
+    background-color: black;
+    border: 1px solid white;
+    cursor: pointer;
+}
+
+
+
+.footer{
+    width: 100%;
+}
+.footer__links{
+    display: flex;
+    flex-wrap: wrap;
+    padding: 14px;
+    justify-content: flex-end;
+    gap: 7px;
+    list-style: none;
+}
+.links__link{
+    background-color: white;
+    color: black;
+    padding: 7px 14px;
+    border: 1px solid black;
+}
+.links__link:hover{
+    background-color: black;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* Search */
+.hero.searchHero{
+    background-image: url("./images/search.jpg");
+    min-height: 70vh;
+    background-position: top;
+}
+.searchResults{
+    background-color: red;
+    min-height: calc(30vh - 160px);
+}
+.searchResultsHeading{
+    padding: 14px 0;
+}
+.search__form{
+    width: 100%;
+    max-width: calc(100% - 24px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 24px 0;
+    z-index: 2;
+}
+.search__form input{
+    width: 100%;
+    max-width: 500px;
+    height: 45px;
+    border-radius: 45px;
+    border: 1 solid black;
+    text-align: center;
+}
+.search__form input:nth-last-child(1){
+    max-width: 100px;
+    border: 1px solid black;
+    background-color: white;
+    color: black;
+    font-weight: bold;
+    font-weight: bold;   
+}
+.search__form input:nth-last-child(1):hover{
+    background-color: black;
+    color: white;
+    cursor: pointer;
+}
+
+/* Search Results */
+.searchResults {
+    width: 100%;
+    text-align: center;
+    background-color: white;
+    padding: 24px 0;
+
+}
+.searchTables{
+    width: calc(100% - 24px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+}
+.searchResults table{
+    background-color: white;
+}
+.searchResults table, .searchResults tr, .searchResults td, .searchResults th{
+    border: 1px solid black;
+    border-collapse: collapse;
+    text-align: center;
+}
+td,th{
+    padding: 7px;
+}
+.searchResults table tr:nth-child(1) th{
+    padding: 20px 0 !important;
+}
+
+
+/* Content */
+.hero.contentHero{
+    background-image: url("./images/nbaContent.jpg");
+    min-height: 70vh;
+    background-position: top;
+}
+.contentResults{
+    width: 100%;
+    text-align: center;
+    padding: 24px 0;
+}
+.ContentData{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+.content{
+    padding: 24px 0;
+    width: calc(100% - 24px);
+    max-width: 300px;
+    height: auto;
+}
+.contentResultsHeading{
+    padding: 24px 0;
+}
+.content img{
+    width: 100%;
+    opacity: 0.7;
+}
+.content img:hover{
+    opacity: 1;
+    cursor: pointer;
+}
+
+
+/* Contect */
+.hero.contactHero{
+    background-image: url("./images/nbaContect.jpg");
+    background-position: top;
+    padding: 44px 0;
+    gap: 24px;
+    height: auto;
+}
+.contact__form{
+    z-index: 2;
+    background-color: white;
+    width: calc(100% - 24px);
+    margin: 24px 0;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    padding: 34px 14px;
+    gap: 7px;
+}
+.contact__form input{
+    height: 34px;
+}
+.contact__form textarea{
+    min-height: 70px;
+}
+.contact__form button{
+    margin: 24px 0 0 0;
+    height: 34px;
+    border-radius: 34px;
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+}
+.contact__form button:hover{
+    cursor: pointer;
+    color: white;
+    background-color: black;
+}
+.contact__form label{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+}
+
+/* History */
+.hero.historyHero{
+    background-image: url("./images/history.jpg");
+    min-height: 70vh;
+    background-position: top;
+}
+.historyContent{
+    width: calc(100% - 24px);
+    margin: auto;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 45px 0;
+}
+/* Fact */
+.hero.factsHero{
+    background-image: url("./images/nbaFacts.jpg");
+    min-height: 70vh;
+    background-position: top;
+}
+
+@media(max-width: 600px){
+    .whyUs{
+        text-align: center;
+    }
+    .whyUs__clickables{
+        flex-direction: column;
+        padding: auto 14px;
+        max-width: calc(100% - 24px);
+        align-items: center;
+        justify-content: center;
+    }
+    .whyUs__clickables .clickables__seperator{
+        width: 70%;
+        height: 3px;
+    }
+    .clickables__ContactUs{
+        width: 100%;
+    }
+
+    .footer__links{
+        justify-content: center;
+    }
+}

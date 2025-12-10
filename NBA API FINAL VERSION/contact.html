@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Everything NBA</title>
+    <link rel="stylesheet" href="style.css"/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700" rel="stylesheet">
+</head>
+<body>
+    <header class="navigation">
+        <ul class="navigation__links">
+            <a href="history.html"><li class="link">History</li></a>
+            <a href="facts.html"><li class="link">Facts</li></a>
+            <a href="search.html"><li class="link">Search</li></a>
+            <a href="index.html"><li class="link">Home</li></a>
+            <a href="contact.html"><li class="link">Contact Us</li></a>
+            <a href="content.html"><li class="link">Content</li></a>
+        </ul>
+    </header>
+    <main class="hero contactHero">
+        <div class="hero__overlay"></div>
+        <h1 class="hero__heading">Contact Us</h1>
+        <p class="hero__paragraph">To contact us, please use
+                    <br/>Email: <b>dmccleese66@gmail.com</b>
+                    <br/>Phone: <b>3126582729</b><br/>or you can also fill a short Contact Us form.
+                </p>
+        <form class="contact__form" method="GET" action="simpleForm.html">
+
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname" required>
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone" name="phone">
+
+        <p>Preferred method of contact:</p>
+
+        <label>
+            <input type="radio" name="contact" value="email"> Email
+        </label>
+
+        <label>
+            <input type="radio" name="contact" value="phone"> Phone
+        </label>
+
+        <label for="comment">Comments:</label>
+        <textarea id="comment" name="comment"></textarea>
+
+        <button type="submit">Submit</button>
+        </form>        
+    </main>
+
+    <footer class="footer">
+        <ul class="footer__links">
+            <a href="index.html"><li class="links__link">Home</li></a>
+            <a href="history.html"><li class="links__link">History</li></a>
+            <a href="facts.html"><li class="links__link">Facts</li></a>
+            <a href="search.html"><li class="links__link">Search</li></a>
+            <a href="contact.html"><li class="links__link">Contact Us</li></a>
+            <a href="content.html"><li class="links__link">Content</li></a>
+        </ul>
+    </footer>
+
+
+    <script>
+        const APIBaseURL = "https://api.balldontlie.io/v1"
+        const APIKey = "64641b9d-0a15-4078-8bea-819bcebe814d"
+        async function handleSearchSubmit(e){
+            e.preventDefault()
+            const searchHeadingElem = document.getElementsByClassName("searchResultsHeading")[0]
+            const searchResultsElm = document.getElementsByClassName("searchTables")[0]
+            searchResultsElm.innerHTML = ""
+            searchHeadingElem.innerText = "Loading..."
+
+            const searchInputValue = document.getElementById("searchInput").value
+            
+            //if serach input is empty, we will return from here
+            if(searchInputValue.length == 0 || searchInputValue == ""){
+                //returns
+                return searchHeadingElem.innerText = "Please type your player name."
+            }
+            //or continue fetching data
+
+            const playerAPIRes = await fetch(APIBaseURL+"/players?search="+searchInputValue, {
+                headers: {
+                    Authorization: APIKey
+                }
+            })
+            const playerAPIJson = await playerAPIRes.json()
+            
+            if(playerAPIJson?.data.length <= 0){
+                
+                return searchHeadingElem.innerText = `0 Players found for the name "${searchInputValue}"`
+            }else{
+                
+                searchHeadingElem.innerText = `${playerAPIJson.data.length} Results Found`
+                playerAPIJson?.data.map(singlePlayer => {
+                    const {
+                        first_name = "Not Available",
+                        last_name = "",
+                        jersey_number = "Not Available",
+                        position = "Not Available",
+                        height = "Not Available",
+                    } = singlePlayer
+                    const {
+                        full_name = "Not Available",
+                        division = "Not Available",
+                        abbreviation = "Not Available"
+                    } = singlePlayer.team
+
+                    searchResultsElm.innerHTML += `<table>
+                <tr>
+                    <th colspan="2">${first_name} ${last_name}</th>
+                </tr>
+                <tr>
+                    <th>Jersey Number</th>
+                    <td>${jersey_number}</td>                    
+                </tr>
+                <tr>
+                    <th>Position</th>
+                    <td>${position}</td>                    
+                </tr>
+                <tr>
+                    <th>Height</th>
+                    <td>${height}</td>                    
+                </tr>
+                <tr>
+                    <th>Team</th>
+                    <td>${full_name}</td>                    
+                </tr>
+                <tr>
+                    <th>Division</th>
+                    <td>${division}</td>                    
+                </tr>
+            </table>`
+                    
+                })
+            }
+            
+
+        }
+    </script>
+
+</body>
+</html>
